@@ -10,6 +10,7 @@ from docling.datamodel.pipeline_options import PdfPipelineOptions
 from docling_core.types.doc import PictureItem, TableItem, TextItem
 from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage
+from langchain.text_splitter import RecursiveCharacterTextSplitter
 from dotenv import load_dotenv
 from llm import llm_model
 
@@ -47,7 +48,7 @@ class DoclingLangchainProcessor:
     def process_documents(self):
         doc_id = 0
         for element, _level in self.conv_res.document.iterate_items():
-            if isinstance(element, TextItem):
+            if isinstance(element, TextItem) and len(self.texts)==0:
                 text = element.text
                 if text.strip():
                     document = Document(
